@@ -251,10 +251,10 @@
   .quiz-options-container { display: flex; flex-direction: column; gap: clamp(8px, 1.4vmin, 14px); width: 100%; max-width: 500px; margin: 0 auto; }
   #touch-controls { position: absolute; inset: 0; pointer-events: none; z-index: 8; display: none; }
   #touch-controls.active { display: block; }
-  #joystick-zone { position: absolute; bottom: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-bottom)); left: clamp(10px, 3vmin, 30px); width: clamp(80px, 18vmin, 150px); height: clamp(80px, 18vmin, 150px); pointer-events: auto; touch-action: none; }
+  #joystick-zone { position: absolute; bottom: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-bottom)); left: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-left)); width: clamp(80px, 18vmin, 150px); height: clamp(80px, 18vmin, 150px); pointer-events: auto; touch-action: none; }
   #joystick-base { position: absolute; inset: 0; border-radius: 50%; background: rgba(255,255,255,0.35); border: 3px solid rgba(255,255,255,0.7); box-shadow: 0 4px 12px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.3); }
   #joystick-thumb { position: absolute; top: 50%; left: 50%; width: 45%; height: 45%; border-radius: 50%; background: radial-gradient(circle, #FFEB3B 0%, #FFC107 70%, #F57F17 100%); border: 3px solid white; transform: translate(-50%, -50%); box-shadow: 0 4px 12px rgba(0,0,0,0.3); pointer-events: none; }
-  #touch-buttons { position: absolute; bottom: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-bottom)); right: clamp(10px, 3vmin, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.5vmin, 20px); pointer-events: auto; }
+  #touch-buttons { position: absolute; bottom: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-bottom)); right: max(clamp(10px, 3vmin, 30px), env(safe-area-inset-right)); display: flex; flex-direction: column; gap: clamp(8px, 1.5vmin, 20px); pointer-events: auto; }
   .touch-btn { width: clamp(60px, 13vmin, 100px); height: clamp(60px, 13vmin, 100px); border-radius: 50%; border: 4px solid white; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; font-weight: bold; font-size: clamp(18px, 4.5vmin, 34px); line-height: 1; box-shadow: 0 6px 16px rgba(0,0,0,0.3), 0 3px 0 rgba(0,0,0,0.2); transition: transform 0.1s; color: white; padding: 0; touch-action: manipulation; user-select: none; }
   .touch-btn:active, .touch-btn.pressed { transform: translateY(3px) scale(0.95); }
   #touch-action-btn { background: radial-gradient(circle, #42A5F5 0%, #1976D2 80%, #0D47A1 100%); }
@@ -610,13 +610,13 @@
 
     #joystick-zone {
       bottom: max(clamp(6px, 2vmin, 20px), env(safe-area-inset-bottom));
-      left: clamp(6px, 2vmin, 20px);
+      left: max(clamp(6px, 2vmin, 20px), env(safe-area-inset-left));
       width: clamp(70px, 15vmin, 120px);
       height: clamp(70px, 15vmin, 120px);
     }
     #touch-buttons {
       bottom: max(clamp(6px, 2vmin, 20px), env(safe-area-inset-bottom));
-      right: clamp(6px, 2vmin, 20px);
+      right: max(clamp(6px, 2vmin, 20px), env(safe-area-inset-right));
       gap: clamp(5px, 1vmin, 12px);
     }
     .touch-btn {
@@ -5363,22 +5363,43 @@ window.addEventListener('load', () => {
   document.getElementById('achievements-back-btn').addEventListener('click', () => UI.show('mainMenu'));
   document.getElementById('help-back-btn').addEventListener('click', () => UI.show('mainMenu'));
   document.getElementById('options-back-btn').addEventListener('click', () => UI.show('mainMenu'));
-  const optFullscreenBtn = document.getElementById('opt-fullscreen-btn');
+const optFullscreenBtn = document.getElementById('opt-fullscreen-btn');
+  const _fsSupported = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
   function updateOptFullscreenBtn() {
     if (!optFullscreenBtn) return;
     const isFs = document.fullscreenElement || document.webkitFullscreenElement;
     optFullscreenBtn.textContent = isFs ? '🗗 Salir' : '⛶ Activar';
   }
-  optFullscreenBtn.addEventListener('click', () => {
-    const doc = document;
-    const el = doc.documentElement;
-    const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
-    if (isFs) {
-      (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+  if (optFullscreenBtn) {
+    if (!_fsSupported) {
+      // iPhone/Safari no soporta Fullscreen API: mostrar aviso claro
+      optFullscreenBtn.textContent = '⚠️ No disponible';
+      optFullscreenBtn.title = 'En iPhone/iPad: agregá la página a la pantalla de inicio para jugar sin barras.';
+      optFullscreenBtn.style.opacity = '0.55';
+      optFullscreenBtn.style.cursor = 'not-allowed';
+      optFullscreenBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('En iPhone/Safari no se puede activar pantalla completa.\n\nPara jugar sin barras:\n1) Tocá el botón Compartir (cuadrado con flecha hacia arriba)\n2) Elegí "Agregar a pantalla de inicio"\n3) Abrí el juego desde el ícono nuevo.');
+      });
     } else {
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      optFullscreenBtn.addEventListener('click', () => {
+        const doc = document;
+        const el = doc.documentElement;
+        const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+        if (isFs) {
+          const fn = doc.exitFullscreen || doc.webkitExitFullscreen;
+          if (fn) fn.call(doc);
+        } else {
+          const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (fn) {
+            try { fn.call(el); } catch (err) {
+              alert('No se pudo activar pantalla completa en este navegador.');
+            }
+          }
+        }
+      });
     }
-  });
+  }
   document.addEventListener('fullscreenchange', updateOptFullscreenBtn);
   document.addEventListener('webkitfullscreenchange', updateOptFullscreenBtn);
   updateOptFullscreenBtn();
