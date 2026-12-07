@@ -646,29 +646,29 @@
     padding: 0 clamp(40px, 10vmin, 120px);
     text-align: center;
   }
-  /* ===== BANNER DE APOYO INSTITUCIONAL ===== */
+    /* ===== BANNER DE APOYO INSTITUCIONAL ===== */
   #support-banner {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(6px, 1.5vmin, 12px);
+    gap: clamp(8px, 2vmin, 16px);
     background: linear-gradient(180deg, #FFFFFF 0%, #F1F8E9 100%);
     border: 3px solid #81C784;
-    border-radius: clamp(10px, 1.5vmin, 16px);
-    padding: clamp(6px, 1vmin, 10px) clamp(10px, 1.5vmin, 16px);
-    margin-top: clamp(4px, 1vmin, 10px);
+    border-radius: clamp(12px, 2vmin, 18px);
+    padding: clamp(10px, 1.5vmin, 16px) clamp(14px, 2vmin, 20px);
+    margin-top: clamp(6px, 1.2vmin, 12px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     width: 100%;
   }
   .support-logo {
-    height: clamp(28px, 5vmin, 42px);
+    height: clamp(40px, 7vmin, 60px);
     width: auto;
     object-fit: contain;
     flex-shrink: 0;
   }
   .support-text {
     color: #2E7D32;
-    font-size: clamp(10px, 1.6vmin, 14px);
+    font-size: clamp(12px, 1.8vmin, 16px);
     font-weight: bold;
     text-align: center;
     line-height: 1.2;
@@ -679,11 +679,12 @@
   /* Ajuste para celulares en horizontal */
   @media (orientation: landscape) and (max-height: 600px) {
     #support-banner {
-      padding: clamp(2px, 0.5vmin, 5px) clamp(6px, 1vmin, 10px);
+      padding: clamp(4px, 0.8vmin, 8px) clamp(8px, 1.2vmin, 12px);
       margin-top: clamp(2px, 0.5vmin, 5px);
+      gap: clamp(6px, 1.5vmin, 10px);
     }
-    .support-logo { height: clamp(18px, 3.5vmin, 28px); }
-    .support-text { font-size: clamp(8px, 1.3vmin, 11px); }
+    .support-logo { height: clamp(24px, 4.5vmin, 36px); }
+    .support-text { font-size: clamp(9px, 1.4vmin, 12px); }
   }
 </style>
 </head>
