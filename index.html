@@ -646,6 +646,45 @@
     padding: 0 clamp(40px, 10vmin, 120px);
     text-align: center;
   }
+  /* ===== BANNER DE APOYO INSTITUCIONAL ===== */
+  #support-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.5vmin, 12px);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F8E9 100%);
+    border: 3px solid #81C784;
+    border-radius: clamp(10px, 1.5vmin, 16px);
+    padding: clamp(6px, 1vmin, 10px) clamp(10px, 1.5vmin, 16px);
+    margin-top: clamp(4px, 1vmin, 10px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+  }
+  .support-logo {
+    height: clamp(28px, 5vmin, 42px);
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .support-text {
+    color: #2E7D32;
+    font-size: clamp(10px, 1.6vmin, 14px);
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Ajuste para celulares en horizontal */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #support-banner {
+      padding: clamp(2px, 0.5vmin, 5px) clamp(6px, 1vmin, 10px);
+      margin-top: clamp(2px, 0.5vmin, 5px);
+    }
+    .support-logo { height: clamp(18px, 3.5vmin, 28px); }
+    .support-text { font-size: clamp(8px, 1.3vmin, 11px); }
+  }
 </style>
 </head>
 <body>
@@ -741,6 +780,12 @@
           </div>
         </div>
         <div class="stats-display" id="menu-stats-display"></div>
+         <!-- Banner de Apoyo Institucional -->
+        <div id="support-banner">
+          <img src="canada_rosquin.png" alt="Cañada Rosquín Comuna" class="support-logo">
+          <span class="support-text">Apoya esta iniciativa</span>
+          <img src="canada_rosquin.png" alt="Cañada Rosquín Comuna" class="support-logo">
+        </div>
       </div>
     </div>
       <p class="menu-footer-text">Software libre bajo licencia GNU GPL v3</p>
